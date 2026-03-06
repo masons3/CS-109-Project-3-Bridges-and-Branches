@@ -1,0 +1,71 @@
+%-------------------------------------------
+
+% Project 3: Bridges and Branching
+
+% Course: CS 109, Spring 2026, UIC
+
+% Author: Mason Stern
+
+%-------------------------------------------
+%function testIt, variables are file and graph option
+function testIt(filename, opt)
+
+
+% Code to load variables from given file
+    load(filename);
+    
+% Code to open a figure
+    figure;
+
+% Can't continue if the data is empty
+    if ~isempty(names)
+
+% Code for graph if option 1
+        if opt == 1
+            y = yearBuilt;
+            markerStyle = 'rv';
+            xLabelText = 'Bridges';
+            yLabelText = 'Year Built';
+            
+% Code for graph if option 2
+        elseif opt == 2
+            yearReconstruct(yearReconstruct == 0) = NaN;
+            y = yearReconstruct;
+            markerStyle = 'bo';
+            xLabelText = 'Bridges';
+            yLabelText = 'Year Reconstructed';
+
+% Code for graph if option 2
+        elseif opt == 3
+            y = score;
+            markerStyle = 'g*';
+            xLabelText = 'Bridges';
+            yLabelText = 'Overall Score';
+            
+% Code to label any Opt value other than 1,2, or 3 as incorrect
+        else
+            disp('Opt Value Incorrect');
+            return;
+        end
+
+% Code to make x values integers
+        x = 1:length(names);
+
+% Our single plot code
+        plot(x, y, markerStyle, 'LineStyle', 'none', 'LineWidth', 2);
+
+% Axis Labels
+        xlabel(xLabelText);
+        ylabel(yLabelText);
+
+% Code to add bridge names for small data sets
+        if length(names) <= 15
+            xticks(x);
+            xticklabels(names);
+            xtickangle(-45);
+        end
+        
+%The graphs shown have grid on 
+        grid on;
+    end
+end
